@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpDream Trivia Night</title>
+<meta name="description" content="UpDream retreat trivia — four levels, seven teams, one scoreboard.">
+<style>
+:root{color-scheme:dark;--bg:#100d1b;--panel:#1b162a;--surface:#241c35;--line:#382d49;--text:#f8f5ff;--muted:#b8accb;--accent:#ffca58;--a2:#a991ff;--green:#81e6b3;--red:#ff9b9b}
+*{box-sizing:border-box}button,input,select,textarea{font:inherit}button{cursor:pointer}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 78% -20%,#39265d 0,transparent 50%),radial-gradient(ellipse at -10% 50%,#251b39 0,transparent 40%),var(--bg);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button,input,textarea,select{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button{border:1px solid var(--line);background:var(--surface);padding:10px 14px;border-radius:9px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}button:hover{background:#3c2d53;border-color:#8f78ba}button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}button.primary{background:var(--accent);color:#231708;border-color:var(--accent)}button.primary:hover{background:#ffdb8a}button.danger{color:var(--red)}button.quiet{background:transparent}button.small{padding:7px 11px;font-size:.86rem}.wrap{max-width:1800px;margin:auto;padding:26px 32px 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.brand{display:flex;gap:14px;align-items:center}.logo{width:54px;height:54px;border-radius:15px;color:#231708;background:var(--accent);display:grid;place-items:center;font-size:30px;font-weight:900;transform:rotate(-6deg);box-shadow:0 5px 0 #b77b29}.eyebrow{letter-spacing:.15em;font-size:.72rem;font-weight:800;text-transform:uppercase;color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.6rem,3.2vw,2.8rem);letter-spacing:-.06em;line-height:1.02;font-weight:900}h2{font-size:1.45rem;letter-spacing:-.03em}.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.mode{border:1px solid var(--line);background:#130f20;display:flex;border-radius:10px;padding:3px;gap:3px}.mode button{border:0;background:none;color:var(--muted);padding:8px 13px}.mode button.active{background:var(--a2);color:#1d1233}.statusline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;color:var(--muted);font-size:.92rem}.statusline b{color:var(--text)}.progress{height:5px;width:160px;max-width:27vw;background:#352940;border-radius:99px;overflow:hidden}.progress i{height:100%;background:var(--accent);display:block;transition:width .3s}.board{border:1px solid var(--line);border-radius:18px;overflow:auto;background:#171123;padding:12px;display:grid;gap:7px}.lane{display:grid;grid-template-columns:minmax(160px,1.6fr) repeat(7,minmax(65px,1fr));gap:7px}.cat{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:9px;padding:10px 12px;background:#251b35;border-left:4px solid var(--cat);font-size:clamp(.8rem,1.15vw,1rem);font-weight:800;line-height:1.15;white-space:normal}.cat span{color:var(--cat);font-weight:900;font-size:1.12rem}.cell{position:relative;min-height:56px;padding:7px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#342446,#281d3b);color:#e6dcff;border-color:#46345c;font-size:1.22rem;font-weight:900;font-variant-numeric:tabular-nums;border-radius:9px;overflow:hidden}.cell:hover{border-color:var(--cat);background:color-mix(in srgb,var(--cat) 17%,#30213f);transform:translateY(-1px)}.cell.done{border-color:#272034;background:#1a1425;color:#8c809f}.cell.done::after{content:"✓";font-size:1.25rem}.cell.done strong{display:none}.cell.partial:after{content:"";position:absolute;bottom:5px;left:20%;right:20%;height:3px;background:var(--cat);border-radius:5px}.cell.empty{border-style:dashed;color:#8f819e}.headrow{color:#b9a9cb;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;text-align:center;align-items:center;padding:0 0 4px}.headrow div:first-child{text-align:left;padding-left:12px}.scorebar{margin-top:22px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sectionhead h2{font-size:1.05rem}.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px}.team{border:1px solid var(--line);background:#20182e;border-top:4px solid var(--team);border-radius:12px;padding:12px 10px;min-width:0;position:relative}.team.leading{box-shadow:0 0 0 1px var(--accent)}.teamname{font-size:.85rem;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--team)}.score{font-weight:950;font-size:clamp(1.6rem,2.4vw,2.35rem);letter-spacing:-.05em;margin:4px 0 10px;font-variant-numeric:tabular-nums}.adj{display:flex;gap:4px}.adj button{flex:1;min-width:0;padding:7px 2px;font-size:.77rem}.leading .teamname:after{content:" •";color:var(--accent)}.hint{color:var(--muted);font-size:.85rem;margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.saved{color:#9de0ba}dialog{background:#1b1429;color:var(--text);border:1px solid #594571;padding:0;border-radius:18px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 30px 120px #05020bbb}dialog::backdrop{background:rgba(10,6,18,.87);backdrop-filter:blur(6px)}.qdialog{width:min(1500px,calc(100vw - 26px))}.modal-content{padding:24px;display:flex;flex-direction:column;gap:18px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal-head .eyebrow{color:var(--cat,var(--accent))}.close{font-size:1.25rem;padding:5px 12px}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.level{padding:10px 6px;background:#282039;white-space:normal}.level.active{background:var(--cat,var(--a2));color:#1b1128;border-color:var(--cat,var(--a2))}.level.awarded:after{content:" ✓"}.level small{display:block;font-size:.7rem;font-weight:750;margin-top:3px;opacity:.85}.stage{min-height:280px;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;padding:30px 20px;border:1px solid #493757;border-radius:15px;background:radial-gradient(ellipse at top,#35234b,#1a1427 70%);gap:20px}.context{font-size:clamp(1.1rem,2.3vw,2rem);color:var(--muted);max-width:1100px;font-weight:550;white-space:pre-wrap}.question{font-weight:900;letter-spacing:-.04em;line-height:1.15;font-size:clamp(1.6rem,4vw,3.7rem);max-width:1100px;white-space:pre-wrap;overflow-wrap:anywhere}.answer{background:#13352f;color:#b9ffdd;border:1px solid #3e8069;max-width:100%;padding:14px 26px;border-radius:11px;font-weight:850;font-size:clamp(1.2rem,2.8vw,2.4rem);white-space:pre-wrap;overflow-wrap:anywhere}.media{width:100%;display:grid;place-items:center}.media img,.media video,.media iframe{max-width:100%;width:auto;max-height:240px;border-radius:10px}.media iframe{width:min(100%,500px);height:250px;border:0}.media audio{width:min(100%,450px)}.actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.actions .group{display:flex;gap:8px;flex-wrap:wrap}.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px}.awards button{border-color:var(--team);color:var(--team);padding:10px 7px;overflow:hidden;text-overflow:ellipsis}.awardlabel{font-size:.86rem;color:var(--muted);font-weight:700}.awardedstatus{color:var(--green)}.editor{width:min(900px,95vw)}.fields{display:grid;gap:12px}.field{display:grid;gap:6px;font-size:.87rem;font-weight:750;color:var(--muted)}.field input,.field textarea,.field select{background:#100d1b;border:1px solid #483756;border-radius:8px;padding:10px;width:100%;color:var(--text)}.field textarea{min-height:74px;resize:vertical}.editor-level{border:1px solid #463452;background:#211930;border-radius:12px;padding:12px;display:grid;gap:10px}.editor-level h3{font-size:1rem;color:var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teamedit{display:grid;grid-template-columns:1fr 100px 60px auto;gap:8px;align-items:center}.teamedit input{padding:8px;width:100%;background:#100d1b;border:1px solid #483756;border-radius:7px}.teamedit input[type=color]{padding:3px;height:39px}.editorfooter{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;padding:12px;background:#1b1429;border-top:1px solid var(--line)}.settingsrow{display:flex;gap:8px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f3e7ff;color:#20162c;padding:12px 18px;border-radius:10px;z-index:999;font-weight:800;box-shadow:0 5px 20px #0008;max-width:90vw}.hidden,[hidden]{display:none!important}
+@media(max-width:850px){.wrap{padding:16px}.topbar{align-items:flex-start;flex-direction:column;gap:14px}.tools{justify-content:flex-start}.board{min-width:0}.lane{min-width:680px;grid-template-columns:145px repeat(7,minmax(65px,1fr))}.teams{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}.stage{min-height:230px}.modal-content{padding:14px}.two{grid-template-columns:1fr}.teamedit{grid-template-columns:1fr 75px 45px auto}.statusline{font-size:.8rem}}
+@media(min-width:1300px) and (min-height:830px){.wrap{padding-top:34px}.cell,.cat{min-height:71px}.board{gap:9px;padding:16px}.lane{gap:9px}.scorebar{margin-top:28px}.team{padding:16px 14px}}
+@media(min-width:900px){.wrap{padding:clamp(14px,2.8vh,28px) 28px 18px}.topbar{margin-bottom:18px}.board{padding:10px;gap:7px}.lane{gap:7px}.cell,.cat{min-height:clamp(44px,calc((100dvh - 340px)/7),64px)}.scorebar{margin-top:16px}.team{padding:10px}.score{margin:2px 0 7px}.hint{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Clean, restrained typography; keep the previous purple and gold theme. */
+h1{font-size:clamp(1.7rem,3.1vw,2.7rem);font-weight:600;letter-spacing:-.025em;line-height:1.12}
+h2{font-weight:600;letter-spacing:-.015em}.eyebrow{font-weight:600;letter-spacing:.12em}
+.cat,.teamname,.sectionhead h2{font-weight:600}.cell{font-weight:600;letter-spacing:0}.score{font-weight:600;letter-spacing:-.025em}
+button{font-weight:600}.question{font-weight:600;letter-spacing:-.025em}.answer{font-weight:600;letter-spacing:-.015em}.context{font-weight:400}
+.level{display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #493757;border-radius:9px;font-weight:600;text-align:center}.level small{font-size:.8rem}.level.awarded:not(.active){border-color:#5da884;color:#a7eac6}.level.awarded:after{content:"✓";font-size:.8rem}.level.active{color:#211429}.level.active.awarded:after{color:#211429}
+.editmark{font-size:.72rem;position:absolute;right:6px;top:4px}.awards button.selected{background:var(--team);color:#1c1328}.awards button:disabled{opacity:.35}
+.risk-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#2c233b;border:1px solid #654e80;border-radius:13px;padding:17px 20px}.risk-panel strong{font-size:2.2rem;display:block;font-weight:600;color:var(--accent);margin-top:4px}.risk-label{font-size:.88rem;color:var(--muted);font-weight:600}.risk-choice{display:flex;flex-direction:column;gap:10px;align-items:flex-end;color:var(--muted);font-size:.95rem}.risk-choice .group{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.risk-button{background:#4b293d;border-color:#9e5970;color:#ffd5df}.risk-button:hover{background:#66344f}.result{display:grid;gap:8px;text-align:center;border:1px solid #6b5786;border-radius:14px;background:#292039;padding:18px;color:var(--text)}.result strong{font-size:clamp(1.9rem,4vw,3rem);font-weight:600;letter-spacing:-.02em}.result.win{background:#173c32;color:#b9ffdd;border-color:#5aab8c}.result.lose{background:#482638;color:#ffd0d7;border-color:#a85870}.result small{font-size:.85rem}.guessfield{grid-template-columns:1fr 1fr;align-items:center}.guessfield span{color:var(--team);font-weight:600}.closest-winner{display:grid;gap:6px;padding:8px}.closest-winner strong{font-size:1.4rem}.closest-winner span{font-size:.95rem}.awardlabel{margin-bottom:8px}
+@media(min-width:900px){.cell,.cat{min-height:clamp(47px,calc((100dvh - 340px)/6),70px)}}
+@media(max-width:650px){.risk-panel{align-items:flex-start;flex-direction:column}.risk-choice{align-items:flex-start}.risk-choice .group{justify-content:flex-start}.stage{padding:20px 12px}}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="topbar"><div class="brand"><div class="logo" aria-hidden="true">✦</div><div><div class="eyebrow">UpDream · Winter Retreat</div><h1>Trivia Night</h1></div></div><div class="tools"><div class="mode" aria-label="Game mode"><button id="playMode" class="active">Play</button><button id="editMode">Edit</button></div><button id="teamBtn">Teams</button><button id="settingsBtn">Settings</button><button id="fullscreenBtn" aria-label="Toggle fullscreen">⛶ Full screen</button></div></header>
+<div class="statusline"><div><b>Choose a category &amp; question</b> <span id="modeHint"></span></div><div style="display:flex;align-items:center;gap:12px"><span id="count" aria-live="polite"></span><div class="progress"><i id="progress"></i></div></div></div>
+<div id="board" class="board"></div>
+<section class="scorebar"><div class="sectionhead"><h2>Team scoreboard</h2><div><button id="undoBtn" class="small quiet">Undo last result</button></div></div><div class="teams" id="teams"></div></section>
+<div class="hint"><span>50 points per level · Bank your points or risk them for the next level</span><span id="saveStatus" class="saved">Saved on this device</span></div>
+</main>
+<dialog id="questionDialog" class="qdialog"><div id="questionBody" class="modal-content"></div></dialog>
+<dialog id="editDialog" class="editor"><div id="editBody"></div></dialog>
+<dialog id="teamDialog" class="editor"><div id="teamBody"></div></dialog>
+<dialog id="closestDialog" class="editor"><div id="closestBody"></div></dialog>
+<dialog id="settingsDialog" class="editor"><div class="modal-content"><div class="modal-head"><h2>Game settings</h2><button class="close" data-close="settingsDialog">×</button></div><div class="field">Question pack &amp; scores<div class="settingsrow"><button id="exportBtn">Export game JSON</button><button id="importBtn">Import game JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden></div></div><div class="field">Start a new round<div class="settingsrow"><button id="resetRound" class="danger">Reset scores &amp; completed questions</button><button id="restoreDefaults" class="danger">Restore blank template</button></div></div><label class="field">External buzzer URL (optional)<input type="url" id="buzzerUrl" placeholder="https://..." /></label><div class="settingsrow"><button id="saveBuzzer" class="primary">Save buzzer link</button><button id="openBuzzer">Open buzzer</button></div><p class="hint">The buzzer is a separate website. This board manages questions and scores. Export your game before switching computers or clearing browser data.</p></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+"use strict";
+const categories=[['Bible Verses','✦'],['Numbers','#'],['Sports','◎'],['Arithmetic','＋'],['Science','✧'],['UpDream','✷']];
+const colors=['#ffcb64','#c3a1ff','#82b6ff','#ff997b','#a3e9ac','#77e5df'];
+const seedTeams=[['Christine','#ff9ec8'],['Jay','#b58bff'],['Minjun','#719cff'],['JLee','#85ddff'],['Jin','#8ce39b'],['Min','#ffdc65'],['Ben','#c4c6d4']];
+const biblePrompts=['Old or New?','Which Book?','Which Chapter?','Which Verse?'];
+const clone=v=>JSON.parse(JSON.stringify(v));
+function defaults(){return {version:2,categories:categories.map(([name,icon],ci)=>({name,icon,color:colors[ci],questions:Array.from({length:7},()=>({context:'',done:false,round:null,result:null,levels:Array.from({length:4},(_,li)=>({question:ci===0?biblePrompts[li]:'',answer:'',mediaType:'none',mediaUrl:''}))}))})),teams:seedTeams.map(([name,color],i)=>({id:'team-'+i,name,color,score:0})),history:[],buzzer:''}}
+const KEY='updream-trivia-winter-v2';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#b58bff';
+const number=n=>Number.isFinite(Number(n))?Number(n):0;
+let state=defaults(),mode='play',current=null,toastTimer;
+function valid(d){
+ if(!d||d.version!==2||!Array.isArray(d.categories)||d.categories.length!==6||!Array.isArray(d.teams)||!d.teams.length||d.teams.length>16)return false;
+ const ids=new Set(d.teams.map(t=>t.id));if(ids.size!==d.teams.length||!d.teams.every(t=>typeof t.id==='string'&&typeof t.name==='string'&&Number.isFinite(t.score)))return false;
+ return d.categories.every(c=>typeof c.name==='string'&&Array.isArray(c.questions)&&c.questions.length===7&&c.questions.every(q=>Array.isArray(q.levels)&&q.levels.length===4&&q.levels.every(l=>typeof l.question==='string'&&typeof l.answer==='string')&&(!q.round||(['answer','decision'].includes(q.round.phase)&&Number.isInteger(q.round.level)&&q.round.level>=0&&q.round.level<4&&[0,50,100,150,200].includes(q.round.stake)&&(!q.round.teamId||ids.has(q.round.teamId))&&Array.isArray(q.round.misses)))));
+}
+try{const stored=JSON.parse(localStorage.getItem(KEY)||'null');if(valid(stored))state=stored}catch{}
+if(!Array.isArray(state.history))state.history=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='Saved on this device';$('saveStatus').style.color=''}catch{$('saveStatus').textContent='Not saved — export your game';$('saveStatus').style.color='var(--red)'}}
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2800)}
+function scoreText(n){return number(n).toLocaleString('en-US')}
+function getQuestion(c,q){return state.categories[c].questions[q]}
+function activeRound(){for(let c=0;c<state.categories.length;c++)for(let q=0;q<7;q++)if(!getQuestion(c,q).done&&getQuestion(c,q).round)return {c,q};return null}
+function prepared(q){return q.levels.every(l=>l.question.trim()&&l.answer.trim())}
+function render(){
+ $('playMode').classList.toggle('active',mode==='play');$('editMode').classList.toggle('active',mode==='edit');
+ let all=state.categories.flatMap(c=>c.questions), done=all.filter(q=>q.done).length,ready=all.filter(prepared).length;
+ $('modeHint').textContent=mode==='edit'?'· '+ready+' of 42 questions prepared':'';
+ $('count').textContent=done+' / 42 played';$('progress').style.width=(done/42*100)+'%';
+ $('board').innerHTML='<div class="lane headrow"><div>Category</div>'+Array.from({length:7},(_,i)=>'<div>Q'+(i+1)+'</div>').join('')+'</div>'+state.categories.map((c,ci)=>'<div class="lane" style="--cat:'+safeColor(c.color)+'"><div class="cat" '+(mode==='edit'?'role="button" tabindex="0" data-category="'+ci+'" title="Edit category"':'')+'><span>'+esc(c.icon||'✦')+'</span>'+esc(c.name)+(mode==='edit'?' ✎':'')+'</div>'+c.questions.map((q,qi)=>'<button class="cell '+(q.done?'done ':q.round?'partial ':'')+(mode==='edit'&&!prepared(q)?'empty':'')+'" data-q="'+ci+','+qi+'" aria-label="'+esc(c.name)+' question '+(qi+1)+(q.done?' completed':q.round?' in progress':'')+'"><strong>'+String(qi+1).padStart(2,'0')+'</strong>'+(mode==='edit'?'<span class="editmark">✎</span>':'')+'</button>').join('')+'</div>').join('');
+ const max=Math.max(...state.teams.map(t=>number(t.score)));
+ $('teams').innerHTML=state.teams.map(t=>'<article class="team '+(t.score===max&&max>0?'leading':'')+'" style="--team:'+safeColor(t.color)+'"><div class="teamname">'+esc(t.name)+'</div><div class="score">'+scoreText(t.score)+'</div><div class="adj"><button data-adjust="'+esc(t.id)+',-50">−50</button><button data-adjust="'+esc(t.id)+',50">+50</button><button data-score-edit="'+esc(t.id)+'" title="Set score">✎</button></div></article>').join('');
+ $('undoBtn').disabled=!state.history.length;
+}
+function update(){save();render()}
+function record(h){state.history.push(h);if(state.history.length>300)state.history.shift()}
+function adjust(id,delta){const t=state.teams.find(t=>t.id===id);if(!t||!Number.isFinite(delta))return;t.score+=delta;record({kind:'manual',id,delta});update()}
+function undo(){
+ const h=state.history[state.history.length-1];if(!h)return;
+ if(h.kind==='outcome'&&activeRound()){toast('Finish or cancel the active question before undoing a result.');return}
+ state.history.pop();const t=state.teams.find(t=>t.id===h.id);if(t)t.score-=h.delta;
+ if(h.kind==='outcome'){const q=getQuestion(h.c,h.q);q.done=false;q.result=null;q.round=clone(h.before);}
+ update();toast(h.kind==='outcome'?'Result undone — reopen the question to continue.':'Score change undone');
+}
+function newRound(){return {teamId:null,level:0,stake:0,phase:'answer',revealed:false,misses:[]}}
+function openQuestion(c,q){
+ const item=getQuestion(c,q);
+ if(item.done){toast('Question completed. Use Edit mode to reopen it.');return}
+ const active=activeRound();
+ if(active&&(active.c!==c||active.q!==q)){toast('Finish the active question first. Its tile is marked with a colored line.');return}
+ if(!item.round)item.round=newRound();
+ current={c,q};update();renderQuestion();$('questionDialog').showModal()
+}
+function getActive(){return current?getQuestion(current.c,current.q):null}
+function commitOutcome(kind){
+ const item=getActive(),r=item?.round;if(!r)return;
+ if(kind==='bank'&&(r.phase!=='decision'||!r.teamId||r.stake<=0))return;
+ if(kind==='bust'&&(r.phase!=='answer'||!r.teamId||!r.stake))return;
+ if(kind==='none'&&r.stake!==0)return;
+ const t=state.teams.find(t=>t.id===r.teamId),earned=kind==='bank'?r.stake:0;
+ if(kind==='bank'&&!t)return;
+ if(t)t.score+=earned;
+ record({kind:'outcome',id:t?.id||null,delta:earned,c:current.c,q:current.q,before:clone(r)});
+ item.result={kind,teamId:r.teamId,level:r.level,points:earned,lost:kind==='bust'?r.stake:0};
+ item.done=true;item.round=null;
+ update();renderQuestion()
+}
+function selectTeam(id){
+ const r=getActive()?.round;if(!r||r.phase!=='answer'||r.stake||r.misses.includes(id)||!state.teams.some(t=>t.id===id))return;
+ r.teamId=id;save();renderQuestion()
+}
+function correct(){
+ const r=getActive()?.round;if(!r||r.phase!=='answer'||!r.teamId)return;
+ r.stake+=50;r.phase='decision';r.revealed=true;
+ if(r.level===3){commitOutcome('bank');return}update();renderQuestion()
+}
+function wrong(){
+ const r=getActive()?.round;if(!r||r.phase!=='answer'||!r.teamId)return;
+ if(r.stake){commitOutcome('bust');return}
+ r.misses.push(r.teamId);r.teamId=null;r.revealed=false;update();renderQuestion();toast('No points awarded. Another team can try.')
+}
+function risk(){
+ const r=getActive()?.round;if(!r||r.phase!=='decision'||r.level>=3)return;
+ r.level++;r.phase='answer';r.revealed=false;update();renderQuestion()
+}
+function goBack(){
+ $('questionDialog').close();current=null
+}
+function cancelRound(){
+ const item=getActive(),r=item?.round;if(!r)return;
+ if(r.stake){toast('Choose whether to bank or risk your current points.');return}
+ if(!confirm('Return this question to the board without completing it?'))return;
+ item.round=null;update();goBack()
+}
+function safeMediaUrl(u){if(!u)return '';if(/^data:(image\/(png|jpeg|gif|webp)|audio\/[a-z0-9.+-]+|video\/[a-z0-9.+-]+);base64,/i.test(u))return u;try{const x=new URL(u,document.baseURI);return ['https:','http:'].includes(x.protocol)||(location.protocol==='file:'&&x.protocol==='file:')?x.href:''}catch{return ''}}
+function mediaHtml(l){let url=safeMediaUrl(l.mediaUrl||'');if(!url||l.mediaType==='none')return '';if(l.mediaType==='image')return '<div class="media"><img src="'+esc(url)+'" alt="Question image"></div>';if(l.mediaType==='audio')return '<div class="media"><audio controls src="'+esc(url)+'"></audio></div>';if(l.mediaType==='video')return '<div class="media"><video controls src="'+esc(url)+'"></video></div>';if(l.mediaType==='youtube'){try{const u=new URL(url);let v=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/(?:embed|shorts)\/([^/]+)/)?.[1];if(/^[A-Za-z0-9_-]{11}$/.test(v||''))return '<div class="media"><iframe title="YouTube question media" src="https://www.youtube-nocookie.com/embed/'+v+'" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'}catch{}}return ''}
+function renderQuestion(){
+ if(!current)return;const {c,q}=current,cat=state.categories[c],item=getQuestion(c,q),r=item.round,res=item.result,l=r?.level??res?.level??0,lev=item.levels[l],t=state.teams.find(t=>t.id===(r?.teamId??res?.teamId));
+ $('questionBody').style.setProperty('--cat',safeColor(cat.color));
+ const header='<div class="modal-head"><div><div class="eyebrow">'+esc(cat.name)+' · Question '+(q+1)+'</div><h2>Level '+(l+1)+' of 4</h2></div><button class="close" id="closeQuestion" aria-label="Return to board">×</button></div>';
+ const steps='<div class="levels">'+item.levels.map((x,i)=>'<div class="level '+(i===l?'active ':'')+(i<l||(i===l&&((r?.phase==='decision')||res?.kind==='bank'))?'awarded':'')+'"><span>Level '+(i+1)+'</span><small>50 pts</small></div>').join('')+'</div>';
+ const stage='<div class="stage">'+(item.context?'<div class="context">'+esc(item.context)+'</div>':'')+mediaHtml(lev)+'<div class="question">'+esc(lev.question||'Question not entered yet.')+'</div>'+((r?.revealed||res)?'<div class="answer">'+esc(lev.answer||'Answer not entered.')+'</div>':'')+'</div>';
+ let controls='';
+ if(res){
+  const msg=res.kind==='bank'?'<div class="result win"><div>'+esc(t?.name||'Team')+' banked</div><strong>+'+res.points+' pts</strong></div>':res.kind==='bust'?'<div class="result lose"><div>'+esc(t?.name||'Team')+' lost their unbanked points</div><strong>−'+res.lost+' pts</strong><small>Previous question scores are unchanged.</small></div>':'<div class="result"><strong>0 pts</strong><div>Question completed</div></div>';
+  controls=msg+'<div class="actions"><button class="primary" id="backToBoard">Return to board</button></div>';
+ }else if(r.phase==='decision'){
+  controls='<div class="risk-panel"><div><span class="risk-label">'+esc(t?.name||'Team')+' · Unbanked points</span><strong>'+r.stake+' pts</strong></div><div class="risk-choice"><span>'+(r.level<3?'Pass and keep the points, or risk all of them for another 50.':'All four levels completed. Bank the 200 points.')+'</span><div class="group"><button class="primary" id="bankPoints">Pass &amp; bank '+r.stake+'</button>'+(r.level<3?'<button class="risk-button" id="riskNext">Risk next level (+50)</button>':'')+'</div></div></div>';
+ }else{
+  const reveal='<button id="reveal" class="quiet">'+(r.revealed?'Hide answer':'Show answer')+'</button>';
+  const teamChoose=r.stake?'<div class="risk-panel"><div><span class="risk-label">'+esc(t?.name||'Team')+' · Points at risk</span><strong>'+r.stake+' pts</strong></div><div class="risk-choice"><span>Correct: '+(r.stake+50)+' pts unbanked. Wrong: lose all '+r.stake+' pts.</span></div></div>':'<div><div class="awardlabel">Select the team answering</div><div class="awards">'+state.teams.map(t=>'<button data-select-team="'+esc(t.id)+'" style="--team:'+safeColor(t.color)+'" class="'+(r.teamId===t.id?'selected ':'')+'" '+(r.misses.includes(t.id)?'disabled title="Already attempted"':'')+'>'+esc(t.name)+(r.teamId===t.id?' ✓':'')+'</button>').join('')+'</div></div>';
+  const judge='<div class="actions"><div class="group">'+reveal+(r.stake?'':'<button id="closestBtn">Closest guess</button>')+'</div><div class="group">'+(!r.stake?'<button id="finishNoPoints" class="quiet">Finish · 0 pts</button>':'')+'<button class="danger" id="markWrong" '+(!r.teamId?'disabled':'')+'>'+(r.stake?'Wrong · lose '+r.stake:'Incorrect')+'</button><button class="primary" id="markCorrect" '+(!r.teamId?'disabled':'')+'>Correct +50</button></div></div>';
+  controls=teamChoose+judge+(!r.stake?'<button id="cancelRound" class="quiet small" style="align-self:flex-start">Cancel without marking played</button>':'');
+ }
+ $('questionBody').innerHTML=header+steps+stage+controls;
+}
+function parseGuess(v){const s=String(v??'').trim().replace(/,/g,'');if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s))return null;const n=Number(s);return Number.isFinite(n)?n:null}
+function closestGuesses(target,guesses){const values=guesses.filter(g=>g.value!==null).map(g=>({...g,diff:Math.abs(g.value-target)})).sort((a,b)=>a.diff-b.diff);if(!values.length)return [];return values.filter(g=>Math.abs(g.diff-values[0].diff)<=1e-10*Math.max(1,g.diff,values[0].diff))}
+function openClosest(){
+ const r=getActive()?.round;if(!r||r.stake||r.phase!=='answer')return;
+ const lev=getActive().levels[r.level],eligible=state.teams.filter(t=>!r.misses.includes(t.id));
+ const initial=parseGuess(lev.answer);
+ $('closestBody').innerHTML='<div class="modal-content"><div class="modal-head"><h2>Closest numeric guess</h2><button class="close" data-close="closestDialog">×</button></div><label class="field">Actual numeric answer<input id="closestTarget" type="number" step="any" value="'+(initial!==null?initial:'')+'" placeholder="Enter the exact value"></label><p class="hint">Enter each team’s guess. The smallest absolute difference wins. Ties can be decided by the game master.</p><div class="fields">'+eligible.map((t,i)=>'<label class="field guessfield" style="--team:'+safeColor(t.color)+'"><span>'+esc(t.name)+'</span><input type="number" step="any" data-guess-index="'+i+'" placeholder="No guess"></label>').join('')+'</div><button class="primary" id="calculateClosest">Find closest team</button><div id="closestResults" aria-live="polite"></div></div>';
+ $('calculateClosest').onclick=()=>{
+  const target=parseGuess($('closestTarget').value);
+  if(target===null){$('closestResults').textContent='Enter a valid numeric answer.';return}
+  const guesses=Array.from($('closestBody').querySelectorAll('[data-guess-index]')).map(input=>({team:eligible[+input.dataset.guessIndex],value:parseGuess(input.value)}));const winners=closestGuesses(target,guesses);
+  if(!winners.length){$('closestResults').textContent='Enter at least one guess.';return}
+  $('closestResults').innerHTML='<div class="result"><span>'+(winners.length>1?'Tie — choose a team':'Closest team')+'</span>'+winners.map(w=>'<div class="closest-winner"><strong>'+esc(w.team.name)+'</strong><span>Guess '+scoreText(w.value)+' · off by '+scoreText(w.diff)+'</span><button class="primary" data-closest-winner="'+esc(w.team.id)+'">Select '+esc(w.team.name)+'</button></div>').join('')+'</div>';
+ };
+ $('closestDialog').showModal()
+}
+function openEdit(c,q){
+ const cat=state.categories[c],item=cat.questions[q];
+ if(item.round){toast('Finish or cancel the active question before editing it.');return}
+ $('editBody').innerHTML='<div class="modal-content"><div class="modal-head"><div><div class="eyebrow">Question editor</div><h2>'+esc(cat.name)+' · Question '+(q+1)+'</h2></div><button class="close" data-close="editDialog">×</button></div><label class="field">'+(c===0?'Bible verse (shown throughout all four levels)':'Shared context (optional)')+'<textarea id="editContext" placeholder="'+(c===0?'Paste your Bible verse here':'Optional clue shown throughout this question')+'">'+esc(item.context)+'</textarea></label>'+item.levels.map((l,i)=>'<div class="editor-level"><h3>Level '+(i+1)+' · 50 points</h3><div class="two"><label class="field">Question<textarea id="eq'+i+'" placeholder="Enter question">'+esc(l.question)+'</textarea></label><label class="field">Answer<textarea id="ea'+i+'" placeholder="Enter answer">'+esc(l.answer)+'</textarea></label></div><div class="two"><label class="field">Media type<select id="em'+i+'">'+['none','image','video','audio','youtube'].map(t=>'<option value="'+t+'" '+(l.mediaType===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label class="field">Media URL<input id="eu'+i+'" value="'+esc(l.mediaUrl)+'" placeholder="https://... or media/file.jpg"></label></div></div>').join('')+'<label style="display:flex;gap:10px;align-items:center;color:var(--muted)"><input type="checkbox" id="editDone" '+(item.done?'checked':'')+'> Mark question completed</label></div><div class="editorfooter"><button data-close="editDialog">Cancel</button><button class="primary" id="saveQuestion">Save question</button></div>';
+ $('saveQuestion').onclick=()=>{
+  if(item.done&&!$('editDone').checked&&item.result?.points&&!confirm('Reopen this question? The banked points already on the scoreboard will stay unless you manually adjust them.'))return;
+  item.context=$('editContext').value;for(let i=0;i<4;i++)Object.assign(item.levels[i],{question:$('eq'+i).value,answer:$('ea'+i).value,mediaType:$('em'+i).value,mediaUrl:$('eu'+i).value.trim()});
+  item.done=$('editDone').checked;
+  if(!item.done){item.result=null;state.history=state.history.filter(h=>!(h.kind==='outcome'&&h.c===c&&h.q===q))}
+  update();$('editDialog').close();toast('Question saved')
+ };$('editDialog').showModal()
+}
+function editCategory(c){const cat=state.categories[c],name=prompt('Category name:',cat.name);if(name?.trim()){cat.name=name.trim();update()}}
+function openTeams(){
+ if(activeRound()){toast('Finish or cancel the active question before editing teams.');return}
+ let draft=state.teams.map(t=>({...t}));
+ function draw(){$('teamBody').innerHTML='<div class="modal-content"><div class="modal-head"><h2>Edit teams</h2><button class="close" data-close="teamDialog">×</button></div><div class="fields">'+draft.map((t,i)=>'<div class="teamedit"><input aria-label="Team '+(i+1)+' name" data-tname="'+i+'" value="'+esc(t.name)+'"><input aria-label="Score for '+esc(t.name)+'" type="number" step="1" data-tscore="'+i+'" value="'+number(t.score)+'"><input aria-label="Team color" type="color" data-tcolor="'+i+'" value="'+safeColor(t.color)+'"><button data-remove-team="'+i+'" class="danger small" '+(draft.length===1?'disabled':'')+'>Remove</button></div>').join('')+'</div><button id="addTeam" '+(draft.length>=16?'disabled':'')+'>+ Add team</button></div><div class="editorfooter"><button data-close="teamDialog">Cancel</button><button class="primary" id="saveTeams">Save teams</button></div>'}
+ function collect(){$('teamBody').querySelectorAll('[data-tname]').forEach(e=>draft[+e.dataset.tname].name=e.value.trim()||'Team '+(+e.dataset.tname+1));$('teamBody').querySelectorAll('[data-tscore]').forEach(e=>draft[+e.dataset.tscore].score=number(e.value));$('teamBody').querySelectorAll('[data-tcolor]').forEach(e=>draft[+e.dataset.tcolor].color=e.value)}
+ $('teamBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addTeam'){collect();draft.push({id:'team-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name:'Team '+(draft.length+1),color:'#a991ff',score:0});draw()}else if(b.dataset.removeTeam!==undefined){collect();draft.splice(+b.dataset.removeTeam,1);draw()}else if(b.id==='saveTeams'){collect();state.teams=draft;state.history=[];update();$('teamDialog').close();toast('Teams saved')}};draw();$('teamDialog').showModal()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-category]');if(!b)return;
+ if(b.dataset.close){$(b.dataset.close).close();return}
+ if(b.dataset.q){const [c,q]=b.dataset.q.split(',').map(Number);mode==='edit'?openEdit(c,q):openQuestion(c,q);return}
+ if(b.dataset.category!==undefined){editCategory(+b.dataset.category);return}
+ if(b.dataset.adjust){const [id,n]=b.dataset.adjust.split(',');adjust(id,+n);return}
+ if(b.dataset.scoreEdit){const t=state.teams.find(t=>t.id===b.dataset.scoreEdit);if(!t)return;const v=prompt('Set score for '+t.name,t.score);if(v!==null&&v.trim()!==''&&Number.isFinite(Number(v)))adjust(t.id,Math.round(+v)-t.score);return}
+ if(!current||!$('questionDialog').open)return;
+ if(b.dataset.closestWinner){$('closestDialog').close();selectTeam(b.dataset.closestWinner);return}
+ if(b.dataset.selectTeam){selectTeam(b.dataset.selectTeam);return}
+ switch(b.id){
+ case 'reveal':{const r=getActive()?.round;if(r){r.revealed=!r.revealed;save();renderQuestion()}break}
+ case 'markCorrect':correct();break;
+ case 'markWrong':wrong();break;
+ case 'bankPoints':commitOutcome('bank');break;
+ case 'riskNext':risk();break;
+ case 'finishNoPoints':commitOutcome('none');break;
+ case 'cancelRound':cancelRound();break;
+ case 'closeQuestion':case 'backToBoard':goBack();break;
+ case 'closestBtn':openClosest();break;
+ }
+});
+$('board').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.category!==undefined){e.preventDefault();editCategory(+e.target.dataset.category)}});
+$('questionDialog').addEventListener('close',()=>{current=null});
+$('playMode').onclick=()=>{mode='play';render()};$('editMode').onclick=()=>{mode='edit';render()};$('teamBtn').onclick=openTeams;$('undoBtn').onclick=undo;
+$('fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Fullscreen is unavailable in this browser.')}};
+$('settingsBtn').onclick=()=>{$('buzzerUrl').value=state.buzzer||'';$('settingsDialog').showModal()};
+$('saveBuzzer').onclick=()=>{const url=$('buzzerUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){toast('Enter an https:// or http:// URL');return}state.buzzer=url;save();toast('Buzzer link saved')};
+$('openBuzzer').onclick=()=>{const url=$('buzzerUrl').value.trim()||state.buzzer;if(/^https?:\/\//i.test(url))window.open(url,'_blank','noopener,noreferrer');else toast('Add your external buzzer URL first')};
+$('exportBtn').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='updream-trivia-game.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Game exported')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!valid(imported))throw new Error('Wrong format');if(!confirm('Replace your current question pack and scores with this file?'))return;state=imported;state.history=[];state.buzzer=state.buzzer||'';update();$('settingsDialog').close();toast('Game imported')}catch{toast('Could not import: select a current six-category game JSON')}finally{$('importFile').value=''}};
+$('resetRound').onclick=()=>{if(!confirm('Reset every team score and mark every question unplayed? Your questions will remain.'))return;for(const t of state.teams)t.score=0;for(const c of state.categories)for(const q of c.questions){q.done=false;q.round=null;q.result=null}state.history=[];update();$('settingsDialog').close();toast('Ready for a new round')};
+$('restoreDefaults').onclick=()=>{if(!confirm('Clear all entered questions and scores and restore the blank template?'))return;state=defaults();update();$('settingsDialog').close();toast('Blank template restored')};
+render();save();
+</script>
+</body>
+</html>
